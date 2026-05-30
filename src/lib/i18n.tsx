@@ -157,6 +157,13 @@ const en: Dict = {
   activity: "Activity",
   goal: "Goal",
   language: "Language",
+  change_password: "Change Password",
+  new_password: "New Password",
+  confirm_password: "Confirm Password",
+  change_password_btn: "Change Password",
+  password_required: "Both password fields are required",
+  password_mismatch: "Passwords don't match",
+  password_changed: "Password changed successfully",
 };
 
 const ko: Dict = {
@@ -299,6 +306,13 @@ const ko: Dict = {
   activity: "활동량",
   goal: "목표",
   language: "언어",
+  change_password: "비밀번호 변경",
+  new_password: "새 비밀번호",
+  confirm_password: "비밀번호 확인",
+  change_password_btn: "비밀번호 변경",
+  password_required: "비밀번호 필드를 모두 입력해주세요",
+  password_mismatch: "비밀번호가 일치하지 않습니다",
+  password_changed: "비밀번호가 변경되었습니다",
 };
 
 const dicts: Record<Lang, Dict> = { en, ko };

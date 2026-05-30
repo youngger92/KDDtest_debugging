@@ -25,6 +25,9 @@ function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [email, setEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -94,6 +97,27 @@ function ProfilePage() {
     toast.success(t("avatar_updated"));
   }
 
+  async function changePassword() {
+    if (!newPassword || !confirmPassword) {
+      toast.error(t("password_required"));
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast.error(t("password_mismatch"));
+      return;
+    }
+    setIsChangingPassword(true);
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    setIsChangingPassword(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success(t("password_changed"));
+    setNewPassword("");
+    setConfirmPassword("");
+  }
+
   return (
     <div>
       <header className="pt-8 pb-6 px-6 flex justify-between items-center">
@@ -160,6 +184,14 @@ function ProfilePage() {
             </select>
           </Row>
         </Group>
+
+        <Group title={t("change_password")}>
+          <Row label={t("new_password")}><input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} disabled={isChangingPassword} placeholder="••••••••" className="bg-transparent text-right focus:outline-none disabled:opacity-50" /></Row>
+          <Row label={t("confirm_password")}><input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} disabled={isChangingPassword} placeholder="••••••••" className="bg-transparent text-right focus:outline-none disabled:opacity-50" /></Row>
+        </Group>
+        <button onClick={changePassword} disabled={isChangingPassword} className="w-full rounded-2xl bg-foreground text-brand py-3.5 font-semibold disabled:opacity-50 mb-4">
+          {isChangingPassword ? t("saving") : t("change_password_btn")}
+        </button>
 
         <button onClick={save} disabled={saving} className="w-full rounded-2xl bg-foreground text-brand py-3.5 font-semibold disabled:opacity-50">
           {saving ? t("saving") : t("save")}
